@@ -53,19 +53,20 @@ public class ClSmsMsgStrategyImpl implements MsgStrategy {
         httpUrlConnection.setRequestProperty("Charset", "UTF-8");
         httpUrlConnection.setRequestProperty("Content-Type", "application/json");
         httpUrlConnection.connect();
-        OutputStream os = httpUrlConnection.getOutputStream();
-        os.write(postContent.getBytes(StandardCharsets.UTF_8));
-        os.flush();
+        try (OutputStream os = httpUrlConnection.getOutputStream()) {
+            os.write(postContent.getBytes(StandardCharsets.UTF_8));
+            os.flush();
+        }
         StringBuilder sb = new StringBuilder();
         int httpRspCode = httpUrlConnection.getResponseCode();
         if (httpRspCode == HttpURLConnection.HTTP_OK) {
-            BufferedReader br = new BufferedReader(
-                    new InputStreamReader(httpUrlConnection.getInputStream(), StandardCharsets.UTF_8));
-            String line;
-            while ((line = br.readLine()) != null) {
-                sb.append(line);
+            try (BufferedReader br = new BufferedReader(
+                    new InputStreamReader(httpUrlConnection.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    sb.append(line);
+                }
             }
-            br.close();
 
             clSendResult = JsonUtil.parse(sb.toString(), ClSendResult.class);
         } else {
