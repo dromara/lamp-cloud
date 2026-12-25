@@ -27,6 +27,7 @@ import top.tangyh.lamp.system.service.application.DefResourceService;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * 资源大业务
@@ -361,11 +362,11 @@ public class ResourceBiz {
                 if (ResourceOpenWithEnum.INNER_CHAIN.eq(item.getOpenWith())) {
                     //  是否内嵌页面
                     meta.setFrameSrc(item.getLink());
-                    item.setComponent(BizConstant.IFRAME.toLowerCase());
+                    item.setComponent(BizConstant.IFRAME.toLowerCase(Locale.ROOT));
                     meta.setComponent("_builtin/iframe/index");
                 } else if (ResourceOpenWithEnum.OUTER_CHAIN.eq(item.getOpenWith())) {
                     // 是否外链
-                    item.setComponent(BizConstant.IFRAME.toLowerCase());
+                    item.setComponent(BizConstant.IFRAME.toLowerCase(Locale.ROOT));
                     meta.setHref(item.getLink());
                 }
 

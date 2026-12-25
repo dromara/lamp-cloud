@@ -22,6 +22,7 @@ import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Enumeration;
+import java.util.Locale;
 import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
@@ -165,7 +166,7 @@ public class ZipUtils {
         response.setContentType("application/octet-stream; charset=utf-8");
         String downloadFileName;
         String agent = request.getHeader("USER-AGENT");
-        if (agent != null && agent.toLowerCase().indexOf(AGENT_FIREFOX) > 0) {
+        if (agent != null && agent.toLowerCase(Locale.ROOT).indexOf(AGENT_FIREFOX) > 0) {
             downloadFileName = "=?UTF-8?B?" + (new String(Base64.encodeBase64((extName).getBytes(StandardCharsets.UTF_8)))) + "?=";
         } else {
             //~ \ / |:"<>?   这些字符不能被替换，因为系统允许文件名有这些字符！！
