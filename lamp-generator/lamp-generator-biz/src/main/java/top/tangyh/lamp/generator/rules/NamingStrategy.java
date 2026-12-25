@@ -6,6 +6,7 @@ import top.tangyh.basic.utils.StrPool;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * 从数据库表到文件的命名策略
@@ -39,7 +40,7 @@ public enum NamingStrategy {
         String tempName = name;
         // 大写数字下划线组成转为小写 , 允许混合模式转为小写
         if (StringUtils.isCapitalMode(name) || StringUtils.isMixedMode(name)) {
-            tempName = name.toLowerCase();
+            tempName = name.toLowerCase(Locale.ROOT);
         }
         StringBuilder result = new StringBuilder();
         // 用下划线将原始字符串分割
@@ -120,7 +121,7 @@ public enum NamingStrategy {
      */
     public static String capitalFirst(String name) {
         if (StringUtils.isNotBlank(name)) {
-            return name.substring(0, 1).toUpperCase() + name.substring(1);
+            return name.substring(0, 1).toUpperCase(Locale.ROOT) + name.substring(1);
         }
         return StringPool.EMPTY;
     }

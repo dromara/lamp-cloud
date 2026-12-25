@@ -5,6 +5,8 @@ import top.tangyh.lamp.generator.converts.select.BranchBuilder;
 import top.tangyh.lamp.generator.converts.select.Selector;
 import top.tangyh.lamp.generator.rules.ColumnType;
 
+import java.util.Locale;
+
 /**
  * @author zuihou
  * @date 2022/3/13 23:04
@@ -32,7 +34,7 @@ public class TypeConverts {
      * @return 返回选择器
      */
     static Selector<String, ColumnType> use(String param) {
-        return new Selector<>(param.toLowerCase());
+        return new Selector<>(param.toLowerCase(Locale.ROOT));
     }
 
     /**
